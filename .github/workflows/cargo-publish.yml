@@ -23,11 +23,11 @@ jobs:
 
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: "Cargo Publish"
         id: cargo
-        uses: 42bytelabs/actions/cargo/publish@main
+        uses: 42bytelabs/actions/cargo/publish@55b201a7bf2587f8726df7f307685df4acd30248 # 0.1.6
         with:
           crates: ${{ inputs.crates }}
           cargo-token: "${{ secrets.CRATES_TOKEN }}"

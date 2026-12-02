@@ -18,7 +18,7 @@ env:
 jobs:
   cargo-build:
     # https://github.com/42ByteLabs/.github/blob/main/.github/workflows/cargo-build.yml
-    uses: 42ByteLabs/.github/.github/workflows/cargo-build.yml@main
+    uses: ./.github/workflows/cargo-build.yml
     secrets: inherit
     permissions:
       contents: read
@@ -29,7 +29,7 @@ jobs:
 
   cargo-examples:
     # https://github.com/42ByteLabs/.github/blob/main/.github/workflows/cargo-examples.yml
-    uses: 42ByteLabs/.github/.github/workflows/cargo-examples.yml@main
+    uses: ./.github/workflows/cargo-examples.yml
     if: ${{ inputs.examples == 'true' }}
     secrets: inherit
     needs: [ cargo-build ]

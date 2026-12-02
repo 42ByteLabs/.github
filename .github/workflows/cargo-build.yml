@@ -35,9 +35,9 @@ jobs:
 
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: changes
         with:
           filters: |
@@ -48,7 +48,7 @@ jobs:
               - '.github/workflows/*.yml'
 
       - name: "Setup - Rust Toolchain"
-        uses: dtolnay/rust-toolchain@3c5f7ea28cd621ae0bf5283f0e981fb97b8a7af9
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (2026-11-15)
         if: steps.changes.outputs.src == 'true'
         with:
           components: clippy,rustfmt
@@ -57,7 +57,7 @@ jobs:
       - name: "Restore cached Cargo"
         id: cache-restore
         if: steps.changes.outputs.src == 'true'
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/bin/
@@ -112,7 +112,7 @@ jobs:
             --message-format=json | clippy-sarif | tee rust-clippy-results.sarif | sarif-fmt
 
       - name: Upload analysis results to GitHub
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: matrix.rust-version == 'stable'
         with:
           sarif_file: rust-clippy-results.sarif
@@ -121,7 +121,7 @@ jobs:
       - name: Save Cargo / Rust Cache 
         id: cache-save
         if: ${{ steps.changes.outputs.src == 'true' && github.event_name == 'push' }}
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/bin/

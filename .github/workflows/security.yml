@@ -6,7 +6,7 @@ on:
 
 jobs:
   semgrep:
-    uses: ./.github/workflows/semgrep.yml
+    uses: 42ByteLabs/.github/.github/workflows/semgrep.yml@0dc549c0589c3a4d799a079994e50b423ceb01e5 # v0.15
     secrets: inherit
     permissions:
       contents: read

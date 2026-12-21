@@ -48,7 +48,7 @@ jobs:
               - '.github/workflows/*.yml'
 
       - name: "Setup - Rust Toolchain"
-        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (2026-11-15)
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (2026-11-15)
         if: steps.changes.outputs.src == 'true'
         with:
           components: clippy,rustfmt
@@ -112,7 +112,7 @@ jobs:
             --message-format=json | clippy-sarif | tee rust-clippy-results.sarif | sarif-fmt
 
       - name: Upload analysis results to GitHub
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: matrix.rust-version == 'stable'
         with:
           sarif_file: rust-clippy-results.sarif
